@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from .models import ChaiVarity
 from django.shortcuts import get_object_or_404
+from .form import ChaiVarityFrom
 # Create your views here.
 def all_chai(request):
     chais = ChaiVarity.objects.all()
@@ -8,3 +9,10 @@ def all_chai(request):
 def chai_detail(request,chai_id):
     chai = get_object_or_404(ChaiVarity,pk=chai_id)
     return render(request,'chai/chai_detail.html',{'cahi':chai})
+def chai_store_view(request):
+    stores = None
+    if request.method == 'POST':
+        form = ChaiVarityFrom(request.POST)
+        if form.is_valid():
+            form.cleaned_data['chai_varity']
+    return render(request,'chai/chai_stores.html')
